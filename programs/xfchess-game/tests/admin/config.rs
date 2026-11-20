@@ -1,4 +1,5 @@
 use anyhow::Context as _;
+#[path = "../common/mod.rs"]
 pub mod common;
 
 use anchor_lang::{system_program, AccountDeserialize, InstructionData, ToAccountMetas};

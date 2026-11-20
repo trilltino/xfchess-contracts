@@ -3,6 +3,7 @@
 //! run as SBF binaries (`cargo build-sbf` the game; put the pass binary built with the same ID as
 //! `XFCHESS_PASS_PROGRAM_ID` as `xfchess_pass.so` in `SBF_OUT_DIR`).
 
+#[path = "../common/mod.rs"]
 pub mod common;
 
 use anyhow::Context as _;

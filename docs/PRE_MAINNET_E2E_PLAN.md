@@ -56,10 +56,10 @@ a one-off check.
 
 **Gap:** grepping every test file in `programs/xfchess-game/tests/` for
 `FeePayerMismatch` returns **zero hits**. The only test that touches
-`fee_payer` (`global_session_settlement_tests.rs:109-174`) always supplies
+`fee_payer` (`game/session_settlement.rs:109-174`) always supplies
 the *correct* payer. No test ever supplies a mismatched one.
 
-**Test to add** — `programs/xfchess-game/tests/global_session_settlement_tests.rs`
+**Test to add** — `programs/xfchess-game/tests/game/session_settlement.rs`
 or a new `finalize_fee_payer_tests.rs`:
 - `finalize_game_rejects_mismatched_fee_payer` — build and submit a
   `finalize_game` instruction substituting a funded-but-wrong `SystemAccount`
@@ -156,7 +156,7 @@ decision depends on, so no client-side clock message — spoofed or not — can
 influence money. **This closes the checklist's §1 clock-authority concern.**
 
 **Gap:** only one existing test exercises this
-(`er_delegation_tests.rs:198-224`, `claim_timeout_mutates_only_game_even_when_delegated`)
+(`er/delegation.rs:198-224`, `claim_timeout_mutates_only_game_even_when_delegated`)
 — it covers exactly one branch (white timed out → black wins, on a
 delegated game). Untested: the `TimeoutNotExpired` rejection (calling before
 the window elapses), and the opposite branch (black timed out → white wins).
@@ -224,7 +224,7 @@ confirmed missing. This is already flagged as an open backlog item in
 `docs/plans/networking-hardening-plan.md:306-315` (P5).
 
 **Gap 2 — CI coverage is weaker than the test file count suggests.**
-`programs/xfchess-game/tests/er_recovery_tests.rs` has 6 tests covering the
+`programs/xfchess-game/tests/er/recovery.rs` has 6 tests covering the
 escrow split, the non-stuck rejection, and the wrong-authority rejection —
 but **2 of the 6 silently `return` (skip) unless `keys/dispute_authority.json`
 exists on disk**, and that file is gitignored/untracked
@@ -599,10 +599,10 @@ most before a team is brought on, not to answer it.
 
 This is a distinct, higher-priority finding than "coverage is thin" — these
 are tests that **look like** coverage and currently aren't:
-- `programs/xfchess-game/tests/er_recovery_tests.rs` — 2 of 6 tests
+- `programs/xfchess-game/tests/er/recovery.rs` — 2 of 6 tests
   silently `return` without `keys/dispute_authority.json` (gitignored, not
   present on a fresh clone or CI runner).
-- `programs/xfchess-game/tests/tournament_registration_e2e_tests.rs` — its
+- `programs/xfchess-game/tests/tournament/registration_e2e.rs` — its
   **only** test's assertion path is entirely gated behind
   `keys/vps_authority.json` (same problem). **This file currently asserts
   nothing in CI.**

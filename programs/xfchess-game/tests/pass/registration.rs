@@ -4,6 +4,7 @@
 //! pass program's config and eligibility accounts (installed below with their real byte layouts)
 //! and burns (burning never invokes a hook).
 
+#[path = "../common/mod.rs"]
 pub mod common;
 
 use anyhow::Context as _;

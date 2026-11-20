@@ -3,7 +3,7 @@
 Standalone, self-contained extraction of the **XFChess Solana program** (`xfchess-game`)
 for security / static analysis. Extracted 2026-10-09 from the working tree of
 [trilltino/XFChess](https://github.com/trilltino/XFChess) at `b34518000` **plus uncommitted
-changes** (notably `tournament_ix/lifecycle/cancel.rs` and `tests/tournament_cancel_tests.rs`).
+changes** (notably `tournament_ix/lifecycle/cancel.rs` and `tests/tournament/cancel.rs`).
 The main repo remains the source of truth; this copy does not sync automatically.
 
 - **Framework:** Anchor 1.1.2, Solana 3.0, MagicBlock `ephemeral-rollups-sdk` 0.16.2

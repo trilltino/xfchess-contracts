@@ -2,6 +2,7 @@
 //! The losing instruction must leave state and lamports unchanged.
 
 use anyhow::Context as _;
+#[path = "../common/mod.rs"]
 pub mod common;
 
 use anchor_lang::{InstructionData, Space, ToAccountMetas};

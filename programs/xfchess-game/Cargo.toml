@@ -45,135 +45,135 @@ bincode = { workspace = true, optional = true }
 
 # Run record_move against target/deploy/xfchess_game.so; build with cargo build-sbf first.
 [[test]]
-name = "config_tests"
-path = "tests/config_tests.rs"
+name = "admin_config"
+path = "tests/admin/config.rs"
 
 [[test]]
-name = "er_move_tests"
-path = "tests/er_move_tests.rs"
+name = "er_record_move"
+path = "tests/er/record_move.rs"
 
 # Test delegation account constraints without a live ER validator.
 [[test]]
-name = "er_delegation_tests"
-path = "tests/er_delegation_tests.rs"
+name = "er_delegation"
+path = "tests/er/delegation.rs"
 
 [[test]]
-name = "treasury_tests"
-path = "tests/treasury_tests.rs"
+name = "admin_treasury"
+path = "tests/admin/treasury.rs"
 
 [[test]]
-name = "game_settlement_tests"
-path = "tests/game_settlement_tests.rs"
+name = "game_settlement"
+path = "tests/game/settlement.rs"
 
 [[test]]
-name = "profile_session_tests"
-path = "tests/profile_session_tests.rs"
+name = "profile_session"
+path = "tests/profile/session.rs"
 
 [[test]]
-name = "init_profile_sponsored_tests"
-path = "tests/init_profile_sponsored_tests.rs"
+name = "profile_init_sponsored"
+path = "tests/profile/init_sponsored.rs"
 
 [[test]]
-name = "dispute_tests"
-path = "tests/dispute_tests.rs"
+name = "game_dispute"
+path = "tests/game/dispute.rs"
 
 [[test]]
-name = "tournament_registration_tests"
-path = "tests/tournament_registration_tests.rs"
+name = "tournament_registration"
+path = "tests/tournament/registration.rs"
 
 [[test]]
-name = "tournament_registration_e2e_tests"
-path = "tests/tournament_registration_e2e_tests.rs"
+name = "tournament_registration_e2e"
+path = "tests/tournament/registration_e2e.rs"
 
 [[test]]
-name = "tournament_pass_tests"
-path = "tests/tournament_pass_tests.rs"
+name = "pass_registration"
+path = "tests/pass/registration.rs"
 
 [[test]]
-name = "tournament_pass_devnet"
-path = "tests/tournament_pass_devnet.rs"
+name = "pass_devnet"
+path = "tests/pass/devnet.rs"
 
 [[test]]
-name = "tournament_pass_bridge_tests"
-path = "tests/tournament_pass_bridge_tests.rs"
+name = "pass_bridge"
+path = "tests/pass/bridge.rs"
 
 [[test]]
-name = "tournament_match_tests"
-path = "tests/tournament_match_tests.rs"
+name = "tournament_matches"
+path = "tests/tournament/matches.rs"
 
 [[test]]
-name = "tournament_prize_tests"
-path = "tests/tournament_prize_tests.rs"
+name = "tournament_prize"
+path = "tests/tournament/prize.rs"
 
 [[test]]
-name = "tournament_cancel_tests"
-path = "tests/tournament_cancel_tests.rs"
+name = "tournament_cancel"
+path = "tests/tournament/cancel.rs"
 
 # Permissionless Swiss round advancement (persistency: a round can advance
 # from player signatures + a third-party crank, no backend/authority needed).
 [[test]]
-name = "tournament_round_advancement_tests"
-path = "tests/tournament_round_advancement_tests.rs"
+name = "tournament_round_advancement"
+path = "tests/tournament/round_advancement.rs"
 
 # Byte-level lock of instruction arg layouts that the backend and game-client
 # builders construct by hand (no IDL) — catches enum/arg drift at test time.
 [[test]]
-name = "instruction_layout_tests"
-path = "tests/instruction_layout_tests.rs"
+name = "chess_instruction_layout"
+path = "tests/chess/instruction_layout.rs"
 
 [[test]]
-name = "cancel_time_check_tests"
-path = "tests/cancel_time_check_tests.rs"
+name = "er_cancel_time_check"
+path = "tests/er/cancel_time_check.rs"
 
 [[test]]
-name = "crank_time_check_tests"
-path = "tests/crank_time_check_tests.rs"
+name = "er_crank_time_check"
+path = "tests/er/crank_time_check.rs"
 
 # Forced-recovery path for a Game PDA stuck on an unreachable ER validator
 # (delegation_ix::force_recovery / governance_ix::recover_stuck_delegation).
 [[test]]
-name = "er_recovery_tests"
-path = "tests/er_recovery_tests.rs"
+name = "er_recovery"
+path = "tests/er/recovery.rs"
 
 # Exercise session-signed rent and wager transfers from a PDA.
 [[test]]
-name = "global_create_game_tests"
-path = "tests/global_create_game_tests.rs"
+name = "game_create_game"
+path = "tests/game/create_game.rs"
 
 # complete_swiss_tournament: final standings sort + Completed transition once
 # all rounds are advanced — closes the gap flagged in advance_round.rs.
 [[test]]
-name = "tournament_access_tests"
-path = "tests/tournament_access_tests.rs"
+name = "tournament_access"
+path = "tests/tournament/access.rs"
 
 [[test]]
-name = "tournament_swiss_completion_tests"
-path = "tests/tournament_swiss_completion_tests.rs"
+name = "tournament_swiss_completion"
+path = "tests/tournament/swiss_completion.rs"
 
 # create_tournament_game: authority seats a pairing with per-game move sessions.
 [[test]]
-name = "tournament_game_creation_tests"
-path = "tests/tournament_game_creation_tests.rs"
+name = "tournament_game_creation"
+path = "tests/tournament/game_creation.rs"
 
 # Assert finalization pays a nonzero country_fee to treasury_vault.
 [[test]]
-name = "global_session_settlement_tests"
-path = "tests/global_session_settlement_tests.rs"
+name = "game_session_settlement"
+path = "tests/game/session_settlement.rs"
 
 # ClaimTimeout instruction-level coverage; see docs/development/verification.md.
 # (TimeoutNotExpired rejection + the black-timed-out/white-wins parity).
 [[test]]
-name = "claim_timeout_tests"
-path = "tests/claim_timeout_tests.rs"
+name = "game_claim_timeout"
+path = "tests/game/claim_timeout.rs"
 
 [[test]]
-name = "elo_settlement_tests"
-path = "tests/elo_settlement_tests.rs"
+name = "game_elo_settlement"
+path = "tests/game/elo_settlement.rs"
 
 # Verify one Lichess username can be linked to only one wallet.
 [[test]]
-name = "link_external_elo_tests"
-path = "tests/link_external_elo_tests.rs"
+name = "profile_link_external_elo"
+path = "tests/profile/link_external_elo.rs"
 
 [dev-dependencies]
 anyhow.workspace = true
@@ -193,18 +193,18 @@ nimzovich_engine = { workspace = true }
 
 
 [[test]]
-name = "lifecycle_race_tests"
-path = "tests/lifecycle_race_tests.rs"
+name = "game_lifecycle_race"
+path = "tests/game/lifecycle_race.rs"
 
 [[test]]
-name = "rules_compatibility"
-path = "tests/rules_compatibility.rs"
+name = "chess_rules_compatibility"
+path = "tests/chess/rules_compatibility.rs"
 required-features = ["move-validation"]
 
 # Differential legality check: host rules versus on-chain validation.
 [[test]]
 name = "chess_logic_differential"
-path = "tests/chess_logic_differential.rs"
+path = "tests/chess/logic_differential.rs"
 required-features = ["move-validation"]
 
 [lints]

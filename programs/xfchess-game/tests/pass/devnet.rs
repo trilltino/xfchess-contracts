@@ -11,7 +11,7 @@
 //! Needs funded Devnet keypairs, so it is ignored by default:
 //! `VPS_KEYPAIR=<vps_authority.json> KYC_KEYPAIR=<kyc_authority.json> PAYER_KEYPAIR=<funded
 //! throwaway.json> cargo test -p
-//! xfchess-game --test tournament_pass_devnet -- --ignored --nocapture`
+//! xfchess-game --test pass_devnet -- --ignored --nocapture`
 
 use std::{
     thread::sleep,
